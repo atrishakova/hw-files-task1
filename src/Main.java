@@ -2,98 +2,39 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        File srcDir = new File("/Users/sane4ka/Desktop/Netology/Games/src");
-        if (srcDir.mkdir()) {
-            System.out.println("src create");
-        }
+        /** Создание каталогов. */
+        List<String> dirList = Arrays.asList("src", "res", "temp", "savegames", "src/main", "src/test", "res/drawables", "res/vectors", "res/icons");
+        dirList.forEach(Main::createDir);
 
-        File resDir = new File("/Users/sane4ka/Desktop/Netology/Games/res");
-        if (resDir.mkdir()) {
-            System.out.println("res create");
-        }
+        /** Создание файлов и запись в логи. */
+        List<String> filesList = Arrays.asList("temp/temp.txt", "src/main/Main.java", "src/main/Utils.java");
+        filesList.forEach(Main::createFile);
+    }
 
-        File savegamesDir = new File("/Users/sane4ka/Desktop/Netology/Games/savegames");
-        if (savegamesDir.mkdir()) {
-            System.out.println("savegames create");
-        }
+    public static void createDir (String dirName) {
+        File newDir = new File("/Users/sane4ka/Desktop/Netology/Games/", dirName);
 
-        String tempDirPath = "/Users/sane4ka/Desktop/Netology/Games/temp";
-        File tempDir = new File(tempDirPath);
-        if (tempDir.mkdir()) {
-            System.out.println("temp create");
+        if (newDir.mkdir()) {
+            System.out.printf("Folder \"%s\" created\n", dirName);
         }
+    }
 
-        String mainDirPath = "/Users/sane4ka/Desktop/Netology/Games/src/main";
-        File mainDir = new File(mainDirPath);
-        if (mainDir.mkdir()) {
-            System.out.println("main in src create");
-        }
-
-        File testDir = new File("/Users/sane4ka/Desktop/Netology/Games/src/test");
-        if (testDir.mkdir()) {
-            System.out.println("test in src create");
-        }
-
-        File drawablesDir = new File("/Users/sane4ka/Desktop/Netology/Games/res/drawables");
-        if (drawablesDir.mkdir()) {
-            System.out.println("drawables in res create");
-        }
-
-        File vectorsDir = new File("/Users/sane4ka/Desktop/Netology/Games/res/vectors");
-        if (vectorsDir.mkdir()) {
-            System.out.println("vectors in res create");
-        }
-
-        File iconsDir = new File("/Users/sane4ka/Desktop/Netology/Games/res/icons");
-        if (iconsDir.mkdir()) {
-            System.out.println("icons in res create");
-        }
-
-        String tempFilePath = tempDirPath + "/temp.txt";
-        File tempFile = new File(tempFilePath);
+    public static void createFile (String fileName) {
+        String filePath = "/Users/sane4ka/Desktop/Netology/Games/" + fileName;
+        String logFilePath = "/Users/sane4ka/Desktop/Netology/Games/temp/temp.txt";
+        File newFile = new File(filePath);
 
         try {
-            if (tempFile.createNewFile()) {
-                System.out.println("temp.txt in temp create");
+            if (newFile.createNewFile()) {
+                System.out.printf("File \"%s\" created\n", fileName);
 
-                try (FileWriter writer = new FileWriter(tempFilePath, true)) {
-                    writer.write("temp.txt created\n");
-                    writer.flush();
-                } catch (IOException ex) {
-                    System.out.println(ex.getMessage());
-                }
-            }
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-        }
-
-        File mainFile = new File(mainDir, "Main.java");
-        File utilsFile = new File(mainDir, "Utils.java");
-
-        try {
-            if (mainFile.createNewFile()) {
-                System.out.println("Main.java in main create");
-
-                try (FileWriter writer = new FileWriter(tempFilePath, true)) {
-                    writer.write("Main.java created\n");
-                    writer.flush();
-                } catch (IOException ex) {
-                    System.out.println(ex.getMessage());
-                }
-            }
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-        }
-
-        try {
-            if (utilsFile.createNewFile()) {
-                System.out.println("Utils.java in main create");
-
-                try (FileWriter writer = new FileWriter(tempFilePath, true)) {
-                    writer.write("Utils.java created\n");
+                try (FileWriter writer = new FileWriter(logFilePath, true)) {
+                    writer.write("Created: " + filePath + "\n");
                     writer.flush();
                 } catch (IOException ex) {
                     System.out.println(ex.getMessage());
